@@ -1,6 +1,0 @@
- <odoo>
-    <record id="group_create_product_vendor" model="res.groups">
-        <field name="name">Vendor/Product Creator</field>
-        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
-    </record>
- </odoo>
