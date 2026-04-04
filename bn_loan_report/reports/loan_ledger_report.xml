@@ -1,0 +1,128 @@
+<odoo>
+	<data>
+		<!-- Define the report action -->
+		<record id="action_loan_ledger_report_pdf" model="ir.actions.report">
+			<field name="name">Loan Ledger Report Action</field>
+			<field name="model">loan.ledger.report</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">bn_loan_report.loan_ledger_report_template</field>
+			<field name="report_file">bn_loan_report.loan_ledger_report_template</field>
+			<field name="print_report_name">'Loan Ledger Report'</field>
+		</record>
+		
+		<!-- Define the QWeb report template -->
+		<template id="loan_ledger_report_template">
+			<t t-call="web.html_container">
+				<t t-call="web.external_layout">
+					<div class="page">
+						<!-- Report Header -->
+						<div style="text-align: center; margin: 20px 0; font-family: 'Segoe UI', Arial, sans-serif;">
+							<h1 style="font-size: 2.2em; margin-bottom: 10px;">
+								<span style="font-weight: bold;">Loan Ledger Report</span>
+							</h1>
+							<p style="font-size: 1.1em; margin: 5px 0;">
+								<strong>From:</strong>
+								<span t-esc="date_from" style="margin-right: 30px;"/>
+								<strong>To:</strong>
+								<span t-esc="date_to" style="margin-left: 5px;"/>
+							</p>
+							<p style="font-size: 1.1em; margin: 5px 0;">
+								<strong>Partner(s):</strong>
+								<span t-esc="selected_partner"/>
+							</p>
+						</div>
+
+						<!-- Partners Loop -->
+						<t t-foreach="partners_data.values()" t-as="partner">
+							<!-- Partner Header -->
+							<div style="background-color: #E6E6FA; padding: 8px; margin: 20px 0 10px 0; border-radius: 4px;">
+								<h3 style="margin: 0;">
+									Partner: <span t-esc="partner['partner_name']"/>
+								</h3>
+							</div>
+
+							<!-- Loan Transactions Table -->
+							<table class="table table-bordered" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+								<thead>
+									<tr style="background-color: #D3D3D3;">
+										<th style="border: 1px solid #000; padding: 8px; text-align: center;">Date</th>
+										<th style="border: 1px solid #000; padding: 8px; text-align: center;">Label</th>
+										<th style="border: 1px solid #000; padding: 8px; text-align: center;">Debit</th>
+										<th style="border: 1px solid #000; padding: 8px; text-align: center;">Credit</th>
+										<th style="border: 1px solid #000; padding: 8px; text-align: center;">Balance</th>
+										<th style="border: 1px solid #000; padding: 8px; text-align: center;">Journal</th>
+									</tr>
+								</thead>
+								<tbody>
+									<t t-foreach="partner['loan_lines']" t-as="line">
+										<tr>
+											<td style="border: 1px solid #000; padding: 8px; text-align: center;">
+												<span t-esc="line['date']"/>
+											</td>
+											<td style="border: 1px solid #000; padding: 8px;">
+												<span t-esc="line['label']"/>
+											</td>
+											<td style="border: 1px solid #000; padding: 8px; text-align: right;">
+												<span t-esc="line['debit'] and '{:,.2f}'.format(line['debit']) or ''"/>
+											</td>
+											<td style="border: 1px solid #000; padding: 8px; text-align: right;">
+												<span t-esc="line['credit'] and '{:,.2f}'.format(line['credit']) or ''"/>
+											</td>
+											<td style="border: 1px solid #000; padding: 8px; text-align: right;">
+												<span t-esc="'{:,.2f}'.format(line['balance'])"/>
+											</td>
+											<td style="border: 1px solid #000; padding: 8px;">
+												<span t-esc="line['journal']"/>
+											</td>
+										</tr>
+									</t>
+									<!-- Partner Totals -->
+									<tr style="background-color: #f0f0f0;">
+										<td colspan="2" style="border: 1px solid #000; padding: 8px; text-align: right; font-weight: bold;">
+											Total for <span t-esc="partner['partner_name']"/>
+										</td>
+										<td style="border: 1px solid #000; padding: 8px; text-align: right; font-weight: bold;">
+											<span t-esc="'{:,.2f}'.format(partner['total_debit'])"/>
+										</td>
+										<td style="border: 1px solid #000; padding: 8px; text-align: right; font-weight: bold;">
+											<span t-esc="'{:,.2f}'.format(partner['total_credit'])"/>
+										</td>
+										<td style="border: 1px solid #000; padding: 8px; text-align: right; font-weight: bold;">
+											<span t-esc="'{:,.2f}'.format(partner['partner_balance'])"/>
+										</td>
+										<td style="border: 1px solid #000; padding: 8px;"></td>
+									</tr>
+								</tbody>
+							</table>
+						</t>
+
+						<!-- Grand Total Section -->
+						<div style="margin-top: 30px; border-top: 2px solid #000; padding-top: 10px;">
+							<table style="width: 100%;">
+								<tr>
+									<td style="width: 70%; text-align: right; font-weight: bold; font-size: 1.1em;">
+										Grand Total:
+									</td>
+									<td style="width: 15%; text-align: right; font-weight: bold; font-size: 1.1em;">
+										<span t-esc="'{:,.2f}'.format(total_report_balance)"/>
+									</td>
+									<td style="width: 15%;"></td>
+								</tr>
+								<tr>
+									<td style="text-align: right; font-weight: bold; font-size: 1.1em;">
+										Number of Partners:
+									</td>
+									<td style="text-align: right; font-weight: bold; font-size: 1.1em;">
+										<span t-esc="total_partners"/>
+									</td>
+									<td></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</t>
+			</t>
+		</template>
+
+	</data>
+</odoo>

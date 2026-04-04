@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <record model="ir.ui.view" id="view_account_payment_form">
+            <field name="name">account.payment.form.az</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="create_intercompany_bill" string="Create Bill" invisible="1" type="object"/>
+                </xpath>
+                <xpath expr="//field[@name='ref']" position="after">
+                    <field name="is_intercompany" readonly="state != 'draft'" invisible="payment_type != 'outbound'"/>
+                </xpath>
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page string="Branches" invisible="not is_intercompany" >
+                            <field name="py_intercompany_id" readonly="state != 'draft'">
+                                <tree editable="bottom">
+                                    <field name="company_id" required='True' options="{'no_create':True, 'no_edit':True}"/>
+                                    <field name="account_id" required='True' domain="[('account_type','=','expense')]" options="{'no_create':True, 'no_edit':True}"/>
+                                    <field name="analytic_distribution" widget="analytic_distribution"
+                                    groups="analytic.group_analytic_accounting"/>
+                                    <field name="percentage"/>
+                                    <field name="amount"/>
+                                    <field name="move_id" readonly="1" string="Bill Ref." />
+                                </tree>
+                            </field>
+                        </page>
+                        
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

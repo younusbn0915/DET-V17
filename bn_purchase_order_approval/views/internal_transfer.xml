@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_report_inherit" inherit_id="stock.report_delivery_document">
+
+  
+        <!-- ✅ Inject CSS in the right place: into a known div or container -->
+       <!-- ✅ Only apply changes for internal transfer -->
+    <xpath expr="//div[@class='page']" position="inside">
+      <t t-if="o.picking_type_code == 'internal'">
+        <!-- Inject Custom Style -->
+        <t t-set="extra_styles">
+          <style>
+            .no-border-signature-table,
+            .no-border-signature-table tr,
+            .no-border-signature-table th,
+            .no-border-signature-table td {
+              border: none !important;
+              border-collapse: collapse !important;
+            }
+          </style>
+        </t>
+      </t>
+    </xpath>
+
+    <!-- ✅ Source & Destination Location (Only for internal) -->
+    <xpath expr="//div[@name='div_sched_date']" position="after">
+      <t t-if="o.picking_type_code == 'internal'">
+        <div t-if="o.location_id" class="col-auto" name="div_source_location">
+          <strong>Source Location:</strong>
+          <p t-field="o.location_id"/>
+        </div>
+        <div t-if="o.location_dest_id" class="col-auto" name="div_dest_location">
+          <strong>Destination Location:</strong>
+          <p t-field="o.location_dest_id"/>
+        </div>
+      </t>
+    </xpath>
+
+    <!-- ✅ Signature Block -->
+    <xpath expr="//div[@name='signature']" position="after">
+      <t t-if="o.picking_type_code == 'internal'">
+        <div class="mt-5" name="signature_section" style="border: none;">
+          <table class="no-border-signature-table" style="width: 100%; text-align: center;">
+            <tr>
+              <th style="font-weight: bold;">ISSUED BY</th>
+              <th style="font-weight: bold;">APPROVED BY</th>
+              <th style="font-weight: bold;">RECEIVED BY</th>
+            </tr>
+            <tr>
+              <td style="padding-top: 50px;">
+                <div style="border-bottom: 1px solid black; width: 80%; margin: auto;"/>
+              </td>
+              <td style="padding-top: 50px;">
+                <div style="border-bottom: 1px solid black; width: 80%; margin: auto;"/>
+              </td>
+              <td style="padding-top: 50px;">
+                <div style="border-bottom: 1px solid black; width: 80%; margin: auto;"/>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </t>
+    </xpath>
+
+    <!-- ✅ Change Title for Internal Transfers -->
+    <xpath expr="//h2/span" position="replace">
+      <t t-if="o.picking_type_code == 'internal'">
+        <span style="font-size: 24px;">MATERIAL ISSUANCE</span>
+      </t>
+      <t t-else="">
+        <span t-field="o.name"/>
+      </t>
+    </xpath>
+
+     
+
+       
+
+
+    
+
+    </template>
+
+
+
+ 
+</odoo>

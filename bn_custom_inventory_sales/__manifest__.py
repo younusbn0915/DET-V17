@@ -1,0 +1,26 @@
+{
+    'name': 'Custom Inventory and Sales',
+    'version': '1.0',
+    'summary': '''This module provides customizations for inventory and sales processes, 
+                including enhanced delivery reports, packaging ratio management, brand management, 
+                and integration with manufacturing orders. It streamlines operations 
+                and improves reporting capabilities.''',
+    'category': 'bytesnode/Custom Inventory and Sales',
+    'author': 'Abdulah',
+    'depends': ['sale_stock','sale', 'stock', 'mrp','sale_stock',],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/group.xml',
+        'views/manufacturing_order_views.xml',
+        'views/packaging_ratio_views.xml',
+        'views/brand_views.xml',
+        'views/sale_views.xml',
+        'views/product_form_view.xml',
+        'views/transfer_view.xml',    
+        'delivery_report/delivery_report_template.xml',
+        'views/mrp_line.xml',    
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

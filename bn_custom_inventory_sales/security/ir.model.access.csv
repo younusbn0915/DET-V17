@@ -1,0 +1,4 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_product_brand,product.brand,model_product_brand,,1,1,1,1
+access_packaging_ratio,packaging.ratio,model_packaging_ratio,,1,1,1,1
+access_packaging_ratio_line,packaging.ratio.line,model_packaging_ratio_line,,1,1,1,1

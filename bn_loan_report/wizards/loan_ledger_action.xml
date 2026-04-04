@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View for Loan Ledger Report Wizard -->
+        <record id="loan_ledger_report_wizard_view" model="ir.ui.view">
+            <field name="name">Loan Ledger Report Wizard</field>
+            <field name="model">loan.ledger.report</field>
+            <field name="arch" type="xml">
+                <form string="Loan Ledger Report">
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': True, 'no_edit': True, 'no_open': True}" />
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_print_report" type="object" string="Download(PDF)"
+                                class="oe_highlight" context="{'export_format': 'pdf'}"/>
+                        <button name="action_print_report" type="object" string="Download(Excel)"
+                                class="oe_highlight" context="{'export_format': 'excel'}"/>
+                        <button special="cancel" string="Cancel" class="oe_highlight"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action for Loan Ledger Report Wizard -->
+        <record id="action_loan_ledger_report_wizard" model="ir.actions.act_window">
+            <field name="name">Loan Ledger Report</field>
+            <field name="res_model">loan.ledger.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="loan_ledger_report_wizard_view"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Menu Item for Loan Ledger Report -->
+        <menuitem id="loan_ledger_report_menu" 
+                  name="Loan Ledger Report"
+                  sequence="5" 
+                  parent="ent_ohrms_loan.hr_loan_menu_for_loan_and_advances" 
+                  action="action_loan_ledger_report_wizard"/>
+
+    </data>
+</odoo>

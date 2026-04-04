@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!-- res partner inherit Loans -->
+    <record id="res_partner_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.view.form.inherit.loan.management</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='function']" position="after">
+                <group>
+                    <!-- Ensure 'is_billing' field exists in res.partner model before using it -->
+                    <field name="is_billing" string="Billing" widget="boolean_toggle"/>
+                </group>            
+            </xpath>
+        </field>
+    </record>
+</odoo>

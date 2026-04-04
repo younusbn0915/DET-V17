@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_custom" model="ir.ui.view">
+        <field name="name">purchase.order.form.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+           <xpath expr="//button[@name='button_confirm'][2]" position="replace">
+                <button name="button_confirm" type="object" invisible="state != 'draft' or hide_confirm_button == False" context="{'validate_analytic': True}" string="Confirm Order" id="draft_confirm" data-hotkey="q"/>
+            </xpath>
+            
+            <xpath expr="//button[@name='button_confirm'][1]" position="replace">
+                <button name="button_confirm" type="object" invisible="state != 'sent' or hide_confirm_button == False" string="Confirm Order" context="{'validate_analytic': True}" class="oe_highlight" id="bid_confirm" data-hotkey="q"/>
+            </xpath>  
+            
+            <xpath expr="//field[@name='state']" position="replace">
+                <field name="state" widget="statusbar" statusbar_visible="draft,sent,custom_state,sent_for_approval,to_approve,purchase,done,cancel"/>
+            </xpath>
+           
+            <xpath expr="//header" position="inside">
+                <field name="hide_confirm_button"  invisible='1'  />
+            </xpath>
+           
+            <xpath expr="//header" position="inside">
+                <button name="action_custom_button" type="object"
+                        string="Request for Approval" class="btn-primary"
+                        invisible="hide_confirm_button ==  True or state == 'Sent_for_approval'"/>
+            </xpath>
+           
+            <xpath expr="//header"  position="inside">
+                <button name="manager_button" type="object"
+                            string="Approve" class="btn-success"
+                            groups="bn_purchase_order_approval.bn_purchase_manger_group"
+                            invisible = 'state != "Sent_for_approval"'/>
+             </xpath>
+        
+            <xpath expr="//field[@name='order_line']/tree/field[@name='taxes_id']" position="after">
+                <field name="tax_amount" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

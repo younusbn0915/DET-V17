@@ -1,0 +1,9 @@
+ <!-- <?xml version="1.0" encoding="utf-8"?> -->
+ <odoo>
+ 
+    <record id="bn_purchase_manger_group" model="res.groups">
+        <field name="name">Purchase Manger Group</field>
+    </record>
+ 
+ </odoo>
+ 

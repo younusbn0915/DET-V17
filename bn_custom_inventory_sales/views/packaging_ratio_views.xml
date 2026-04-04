@@ -1,0 +1,87 @@
+<odoo>
+    <record id="action_packaging_ratio" model="ir.actions.act_window">
+        <field name="name">Packaging Ratios</field>
+        <field name="res_model">packaging.ratio</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create Packaging Ratio</p>
+        </field>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+    <record id="view_packaging_ratio_form" model="ir.ui.view">
+        <field name="name">packaging.ratio.form</field>
+        <field name="model">packaging.ratio</field>
+        <field name="arch" type="xml">
+            <form string="Packaging Ratio">
+                <sheet>
+                    <group>
+                      <group> 
+                        <field name="name"/> 
+                        <field name="description" />
+                        <!-- <field name="product_id" options="{'no_create': True}"/> -->
+                        <!-- <field name="product_image" widget="image" string="Product Image"/> -->
+                      </group>
+                        <group string="Colours and Packaging Capacity">
+                        <field name="colors" readonly="1"/>
+                        <field name="packaging" widget="integer" />
+
+                        </group>
+                        
+                        <group string="Size Range">
+                            <field name="size_start" widget="integer" />
+                            <field name="size_end" widget="integer" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Dynamic Lines">
+                            <field name="line_ids">
+                                 <tree editable="bottom" create="false" >
+
+                                    <field name="size_6" string="Size 1"  readonly="show_size_6 == False " widget="integer" />
+                                    <field name="size_7"  string="Size 2"   readonly= "show_size_7 == False"  widget="integer"/>
+                                    <field name="size_8"  string="Size 3"   readonly= "show_size_8 == False" widget="integer" />
+                                    <field name="size_9"  string="Size 4"   readonly= "show_size_9 == False" widget="integer" />
+                                    <field name="size_10"  string="Size 5"   readonly= "show_size_10 == False" widget="integer" />
+                                    <field name="size_11"  string="Size 6"   readonly= "show_size_11 == False" widget="integer" />
+
+
+                                    <!-- Invisible toggles -->
+                                    <field name="show_size_6" column_invisible="1" />
+                                    <field name="show_size_7" column_invisible="1" />
+                                    <field name="show_size_8" column_invisible="1" />
+                                    <field name="show_size_9" column_invisible="1" />
+                                    <field name="show_size_10" column_invisible="1" />
+                                    <field name="show_size_11" column_invisible="1" />
+                                </tree>
+
+                                
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_packaging_ratio_tree" model="ir.ui.view">
+        <field name="name">packaging.ratio.tree</field>
+        <field name="model">packaging.ratio</field>
+        <field name="arch" type="xml">
+            <tree string="Packaging Ratios">
+                <field name="name"/>
+                <field name="colors"/>
+                <field name="size_start"/>
+                <field name="size_end"/>
+                <field name="packaging"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_packaging_ratio" 
+              name="Packaging Ratios" 
+              parent="stock.menu_stock_config_settings" 
+              sequence="20"
+              action="action_packaging_ratio"/>
+    
+</odoo>

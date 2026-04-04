@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_account_bill_loan_percentage_wizard_form" model="ir.ui.view">
+        <field name="name">account.bill.loan.percentage.wizard.form</field>
+        <field name="model">account.bill.loan.percentage.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Loan Deduction by Percentage">
+                <group>
+                    <field name="move_id"/>
+                    <field name="vendor_id"/>
+                    <field name="bill_total"/>
+                    <field name="loan_total"/>
+                    <field name="deduction_amount"/>
+                    <!-- <field name="new_loan_balance"/> -->
+                    <field name="percentage"/>
+                </group>
+                <footer>
+                    <button name="action_deduct" type="object" string="Deduct" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

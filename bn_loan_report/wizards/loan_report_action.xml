@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <!--  Form View  -->
+        <record id="report_wizard_open" model="ir.ui.view">
+            <field name="name">Report View Wizard</field>
+            <field name="model">loan.report</field>
+            <field name="arch" type="xml">
+                <form string="Loan Operation Report ">
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="with_zero"/>
+                            <field name="vendor_ids" string="Vendor" opions="{'no_create': True, 'no_edit': True, 'no_open': True}" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_print_report" type="object" string="Download(PDF)"
+                                class="oe_highlight" context="{'export_format': 'pdf'}"/>
+                        <button name="action_print_report" type="object" string="Download(Excel)"
+                                class="oe_highlight" context="{'export_format': 'excel'}"/>
+                        <button special="cancel" string="Cancel" class="oe_highlight"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_report_wizard" model="ir.actions.act_window">
+            <field name="name">Loan Report</field>
+            <field name="res_model">loan.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="report_wizard_open"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="loan_report_menu" name="Loan Report"
+            sequence="4" 
+            parent="ent_ohrms_loan.hr_loan_menu_for_loan_and_advances" 
+            action="action_report_wizard"
+            />
+
+    </data>
+</odoo>
