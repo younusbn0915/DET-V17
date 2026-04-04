@@ -80,10 +80,13 @@ class HrLoan(models.Model):
                                      compute='_compute_loan_amount',
                                      help="Total paid amount")
     state = fields.Selection([
-                            ('draft', 'Draft'), ('waiting_approval_1', 'Submitted'),
-                            ('approve', 'Approved'), ('refuse', 'Refused'), ('cancel', 'Canceled'),
+                            ('draft', 'Draft'),
+                            ('waiting_approval_1', 'Submitted'),
+                            ('approve', 'Approved'),
+                            ('refuse', 'Refused'),
+                            ('cancel', 'Canceled'),
                         ], string="State", help="states of loan request", default='draft',
-                            tracking=True, copy=False, )
+                             copy=False, )
     deduction_type = fields.Selection(
         [
             ('percentage', 'By Percentage'),

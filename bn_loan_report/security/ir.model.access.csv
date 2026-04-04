@@ -1,3 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hr_loan_report,hr.loan.report,model_loan_report,,1,1,1,1
-access_hr_loan_ledger_report,hr.loan.ledger.report,model_loan_ledger_report,,1,1,1,1
+access_hr_loan_report,hr.loan.report,model_loan_report,base.group_user,1,1,1,1
+access_hr_loan_ledger_report,hr.loan.ledger.report,model_loan_ledger_report,base.group_user,1,1,1,1
